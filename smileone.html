@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top-Up Simulator</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0b0f22;color:#fff;display:flex;justify-content:center;padding:40px;}
+.container{display:flex;max-width:960px;gap:20px;width:100%;}
+.panel{flex:1;background:#101635;padding:20px;border-radius:12px;}
+h2{margin:0 0 12px;color:#00c2a8;}
+.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px;}
+.pack{padding:12px;border-radius:10px;background:#151b3a;text-align:center;cursor:pointer;transition:0.2s;border:1px solid rgba(255,255,255,0.05);}
+.pack.selected{border:2px solid #00c2a8;transform:translateY(-3px);}
+.pack .title{font-weight:bold;margin-bottom:4px;}
+.pack .type{color:#9fb0c8;font-size:13px;}
+label{display:block;margin-top:10px;font-size:14px;color:#9fb0c8;}
+input,select{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:none;background:#0b0f22;color:#fff;}
+.btn{margin-top:16px;padding:12px;width:100%;background:#00c2a8;color:#001f1b;font-weight:bold;border:none;border-radius:8px;cursor:pointer;font-size:16px;}
+.summary{margin-top:12px;color:#9fb0c8;font-size:14px;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="panel">
+    <h2>Select Package</h2>
+    <div class="packs" id="packs"></div>
+  </div>
+  <div class="panel">
+    <h2>Checkout</h2>
+    <label>MLBB ID</label><input type="text" id="playerId">
+    <label>Zone ID</label><input type="text" id="zoneId">
+    <div class="summary" id="summary">No package selected</div>
+    <button class="btn" id="payBtn">Pay Now</button>
+  </div>
+</div>
+
+<script>
+// Packages (Normal + Double + Pass)
+const PACKS=[
+{id:'p1',coins:300,diamonds:64,type:'Normal'},
+{id:'p2',coins:385,diamonds:85,type:'Double'},
+{id:'p3',coins:770,diamonds:172,type:'Normal'},
+{id:'p4',coins:924,diamonds:206,type:'Double'},
+{id:'p5',coins:1540,diamonds:360,type:'Normal'},
+{id:'p6',coins:1848,diamonds:432,type:'Double'},
+{id:'p7',coins:3080,diamonds:720,type:'Normal'},
+{id:'p8',coins:3696,diamonds:864,type:'Double'},
+{id:'p9',coins:6160,diamonds:1440,type:'Normal'},
+{id:'p10',coins:7392,diamonds:1728,type:'Double'},
+{id:'pass1',coins:0,diamonds:200,type:'Weekly Pass'},
+{id:'pass2',coins:0,diamonds:500,type:'Monthly Pass'}
+];
+
+let selectedPack=null;
+const packsEl=document.getElementById('packs');
+
+PACKS.forEach(p=>{
+  const div=document.createElement('div');
+  div.className='pack';
+  div.innerHTML=`<div class="title">${p.coins?p.coins+' Coins':'Pass'}</div><div class="type">${p.diamonds} Diamonds — ${p.type}</div>`;
+  div.addEventListener('click',()=>{
+    document.querySelectorAll('.pack').forEach(x=>x.classList.remove('selected'));
+    div.classList.add('selected');
+    selectedPack=p;
+    document.getElementById('summary').textContent=`${p.coins?p.coins+' Coins':'Pass'} → ${p.diamonds} Diamonds (${p.type})`;
+  });
+  packsEl.appendChild(div);
+});
+
+document.getElementById('payBtn').addEventListener('click',()=>{
+  const playerId=document.getElementById('playerId').value.trim();
+  const zoneId=document.getElementById('zoneId').value.trim();
+  if(!selectedPack){alert('Select a package');return;}
+  if(!playerId||!zoneId){alert('Enter MLBB ID and Zone ID');return;}
+
+  // Simulate top-up success
+  alert(`Top-up successful!\nPlayer ID: ${playerId}\nZone: ${zoneId}\nPackage: ${selectedPack.coins?p.coins+' Coins':'Pass'} → ${selectedPack.diamonds} Diamonds (${selectedPack.type})`);
+});
+</script>
+</body>
+</html>

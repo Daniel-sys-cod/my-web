@@ -1,0 +1,15 @@
+/* Hide logos and branding */
+img[alt*="logo"],
+img[alt*="Logo"],
+img[src*="logo"],
+img[src*="Logo"],
+.site-logo,
+.logo,
+.header-logo,
+.brand,
+.footer-brand,
+.powered-by,
+header img,
+footer img {
+  display: none !important;
+}
